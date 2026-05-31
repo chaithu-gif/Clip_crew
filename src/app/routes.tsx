@@ -24,7 +24,7 @@ import CustomerDashboard from "./screens/CustomerDashboard";
 import Chat from "./screens/Chat";
 import CreatorMessages from "./screens/CreatorMessages";
 import CreatorChat from "./screens/CreatorChat";
-
+import AddReview from "./screens/AddReview";
 
 
 export const router =
@@ -104,6 +104,11 @@ export const router =
   path: "/creator-chat/:chatId",
   element: <CreatorChat />,
 },
+{
+  path: "/review/:creatorId",
+  element: <AddReview />,
+},
+
 
 
   ]);

@@ -32,8 +32,10 @@ import {
 import { auth, db } from "../../firebase";
 
 import {
-  doc,
-  getDoc,
+  collection,
+  query,
+  where,
+  getDocs,
 } from "firebase/firestore";
 
 
@@ -556,7 +558,19 @@ export default function CreatorProfile() {
         >
           Book Now
         </Button>
+
+        <Button
+  variant="outline"
+  onClick={() =>
+    navigate(
+      `/review/${creator.id}`
+    )
+  }
+>
+  Add Review
+</Button>
       </>
+      
 
     )}
 
