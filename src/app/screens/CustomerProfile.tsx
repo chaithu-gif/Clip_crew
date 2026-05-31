@@ -5,12 +5,14 @@ import {
   useNavigate,
 } from "react-router-dom";
 
-import { db } from "../../firebase";
+import { auth,db } from "../../firebase";
 
 import {
   doc,
   getDoc,
   updateDoc,
+  setDoc,
+  serverTimestamp,
 } from "firebase/firestore";
 
 export default function CustomerProfile() {
@@ -22,6 +24,44 @@ export default function CustomerProfile() {
 
   const navigate =
     useNavigate();
+    const startChat =
+  async () => {
+
+    const creatorId =
+      auth.currentUser?.uid;
+
+    if (
+      !creatorId ||
+      !id
+    )
+      return;
+
+    const chatId =
+      [creatorId, id]
+        .sort()
+        .join("_");
+
+    await setDoc(
+      doc(
+        db,
+        "chats",
+        chatId
+      ),
+      {
+        creatorId,
+        customerId: id,
+        updatedAt:
+          serverTimestamp(),
+      },
+      {
+        merge: true,
+      }
+    );
+
+    navigate(
+      `/creator-chat/${chatId}`
+    );
+  };
 
   const [customer,
     setCustomer] =
@@ -30,11 +70,14 @@ export default function CustomerProfile() {
   const [bookingStatus,
     setBookingStatus] =
     useState("pending");
+    
 
   const updateBookingStatus =
     async (
       status: string
     ) => {
+      console.log("Booking ID:", bookingId);
+console.log("Status:", status);
 
       if (!bookingId)
         return;
@@ -185,37 +228,13 @@ export default function CustomerProfile() {
           <div className="flex gap-2 mt-6">
 
             <button
-              onClick={() =>
-                navigate(
-                  "/creator-messages"
-                )
-              }
-              className="flex-1 bg-blue-600 text-white py-2 rounded-lg"
-            >
-              Chat
-            </button>
+  onClick={startChat}
+className="w-full h-12 bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 text-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-3">
 
-            <button
-              onClick={() =>
-                updateBookingStatus(
-                  "accepted"
-                )
-              }
-              className="flex-1 bg-green-600 text-white py-2 rounded-lg"
-            >
-              Accept
-            </button>
+  Chat
+</button>
 
-            <button
-              onClick={() =>
-                updateBookingStatus(
-                  "rejected"
-                )
-              }
-              className="flex-1 bg-red-600 text-white py-2 rounded-lg"
-            >
-              Reject
-            </button>
+            
 
           </div>
 
@@ -231,16 +250,13 @@ export default function CustomerProfile() {
             </p>
 
             <button
-              onClick={() =>
-                navigate(
-                  "/creator-messages"
-                )
-              }
-              className="w-full bg-blue-600 text-white py-2 rounded-lg"
-            >
-              Chat
-            </button>
-
+  onClick={startChat}
+  className="w-full bg-purple-600 text-white py-2 rounded-lg"
+>
+  Chat
+</button>           
+  
+           
           </div>
 
         ) : (
