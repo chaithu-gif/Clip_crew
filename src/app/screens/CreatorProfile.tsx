@@ -305,13 +305,18 @@ setReviews(reviewsData);
                   Starting from
 
                 </div>
+<div className="text-2xl text-blue-600">
 
-                <div className="text-2xl text-blue-600">
+  ₹
+  {creator.price?.toLocaleString() || 0}
 
-                  ₹
-                  {creator.price?.toLocaleString() || 0}
+  <span className="text-sm text-gray-500 ml-2">
 
-                </div>
+    / 4 hrs
+
+  </span>
+
+</div>
 
               </div>
 

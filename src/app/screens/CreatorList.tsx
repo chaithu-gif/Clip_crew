@@ -429,9 +429,12 @@ export default function CreatorList() {
 
                       <span className="text-xl text-blue-600">
 
-                        ₹
-                        {creator.price?.toLocaleString() || 0}
+                       ₹{creator.price?.toLocaleString()}
 
+<span className="text-xs text-gray-500">
+  {" "}
+  / 4 hrs
+</span>
                       </span>
 
 

@@ -340,9 +340,9 @@ export default function CreatorSetup() {
             {/* PRICE */}
             <div className="space-y-2">
 
-              <Label>
-                Pricing
-              </Label>
+             <Label className="text-gray-700 font-medium">
+  Price (Per 4 Hours)
+</Label>
 
               <div className="relative">
 
@@ -360,6 +360,7 @@ export default function CreatorSetup() {
                   className="pl-10"
                   required
                 />
+                
 
               </div>
 
