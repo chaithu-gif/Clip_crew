@@ -26,6 +26,8 @@ import CreatorMessages from "./screens/CreatorMessages";
 import CreatorChat from "./screens/CreatorChat";
 import AddReview from "./screens/AddReview";
 
+import CustomerProfile from "./screens/CustomerProfile";
+
 
 export const router =
   createBrowserRouter([
@@ -109,6 +111,9 @@ export const router =
   element: <AddReview />,
 },
 
-
+{
+  path: "/customer/:id",
+  element: <CustomerProfile />,
+}
 
   ]);
