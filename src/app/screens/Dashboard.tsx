@@ -461,21 +461,18 @@ export default function Dashboard() {
               </button>
 
               {/* MESSAGES */}
+{/* MESSAGES */}
 <button
   onClick={() =>
-    navigate(
-      `/chat/${creator.id}`
-    )
+    navigate("/creator-messages")
   }
   className="flex flex-col items-center gap-2 p-4 bg-gray-100 hover:bg-gray-200 rounded-xl transition-colors"
 >
-
   <MessageCircle className="w-6 h-6 text-green-600" />
 
   <span>
     Messages
   </span>
-
 </button>
 
             </div>

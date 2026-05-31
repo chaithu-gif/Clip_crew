@@ -22,6 +22,10 @@ import PortfolioUpload from "./screens/PortfolioUpload";
 
 import CustomerDashboard from "./screens/CustomerDashboard";
 import Chat from "./screens/Chat";
+import CreatorMessages from "./screens/CreatorMessages";
+import CreatorChat from "./screens/CreatorChat";
+
+
 
 export const router =
   createBrowserRouter([
@@ -92,5 +96,14 @@ export const router =
   path: "/chat/:creatorId",
   element: <Chat />,
 },
+{
+  path: "/creator-messages",
+  element: <CreatorMessages />,
+},
+{
+  path: "/creator-chat/:chatId",
+  element: <CreatorChat />,
+},
+
 
   ]);

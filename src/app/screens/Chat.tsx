@@ -28,7 +28,9 @@ import {
   onAuthStateChanged,
 } from "firebase/auth";
 
+
 import {
+  setDoc,
   addDoc,
   collection,
   doc,
@@ -191,27 +193,44 @@ export default function Chat() {
         return;
 
       try {
+await setDoc(
+  doc(db, "chats", chatId),
+  {
+    customerId: currentUser.uid,
+    creatorId: creatorId,
+    lastMessage: message,
+    updatedAt: serverTimestamp(),
+  },
+  { merge: true }
+);
 
-        await addDoc(
-          collection(
-            db,
-            "chats",
-            chatId,
-            "messages"
-          ),
-          {
-            text: message,
 
-            senderId:
-              currentUser.uid,
+       await addDoc(
+  collection(
+    db,
+    "chats",
+    chatId,
+    "messages"
+  ),
+  {
+    text: message,
 
-            receiverId:
-              creatorId,
+    senderId:
+      currentUser.uid,
 
-            createdAt:
-              serverTimestamp(),
-          }
-        );
+    receiverId:
+      creatorId,
+
+    customerId:
+      currentUser.uid,
+
+    creatorId:
+      creatorId,
+
+    createdAt:
+      serverTimestamp(),
+  }
+);
 
         setMessage("");
 
