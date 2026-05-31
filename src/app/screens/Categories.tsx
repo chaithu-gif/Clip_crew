@@ -447,11 +447,11 @@ export default function Categories() {
                       {/* IMAGE */}
                       <div className="w-20 h-20 rounded-lg overflow-hidden bg-gray-100 shrink-0">
 
-                        {creator.image ? (
+                        {creator.profileImage ? (
 
                           <img
                             src={
-                              creator.image
+                              creator.profileImage
                             }
                             alt={
                               creator.name

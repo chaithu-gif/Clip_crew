@@ -347,23 +347,13 @@ export default function CreatorList() {
 <div className="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0 bg-gray-100">
 
   <img
-    src={
-      creator.profileImage?.trim()
-        ? creator.profileImage
-        : `https://ui-avatars.com/api/?name=${encodeURIComponent(
-            creator.name || "Creator"
-          )}&background=2563eb&color=fff&size=200`
-    }
+    src={creator.profileImage}
     alt={creator.name}
     className="w-full h-full object-cover"
-
-    onError={(e) => {
-      e.currentTarget.src =
-        `https://ui-avatars.com/api/?name=${encodeURIComponent(
-          creator.name || "Creator"
-        )}&background=2563eb&color=fff&size=200`;
-    }}
   />
+  <p className="text-xs">
+  {creator.profileImage?.substring(0, 30)}
+</p>
 
 </div>
 
