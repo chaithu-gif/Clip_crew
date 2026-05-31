@@ -70,8 +70,11 @@ export default function Booking() {
   const [date, setDate] =
     useState<Date | undefined>(undefined);
 
-  const [time, setTime] =
-    useState("10:00");
+  const [startTime, setStartTime] =
+  useState("10:00");
+
+const [endTime, setEndTime] =
+  useState("14:00");
 
   const [message, setMessage] =
     useState("");
@@ -227,7 +230,10 @@ export default function Booking() {
             date:
               date.toLocaleDateString(),
 
-            time,
+           startTime,
+endTime,
+totalAmount:
+  calculateAmount(),
 
             message,
 
@@ -294,19 +300,46 @@ export default function Booking() {
       </div>
     );
   }
+  
 
   // 🔥 TIME SLOTS
-  const timeSlots = [
-    "09:00",
-    "10:00",
-    "11:00",
-    "12:00",
-    "14:00",
-    "15:00",
-    "16:00",
-    "17:00",
-    "18:00",
-  ];
+ const calculateAmount = () => {
+
+  if (
+    !startTime ||
+    !endTime ||
+    !creator
+  )
+    return 0;
+
+  const startHour =
+    Number(
+      startTime.split(":")[0]
+    );
+
+  const endHour =
+    Number(
+      endTime.split(":")[0]
+    );
+
+  if (
+    endHour <= startHour
+  )
+    return 0;
+
+  const totalHours =
+    endHour - startHour;
+
+  const slots =
+    Math.ceil(
+      totalHours / 4
+    );
+
+  return (
+    slots *
+    creator.price
+  );
+};
 
   return (
     <div className="min-h-screen bg-white">
@@ -401,77 +434,109 @@ export default function Booking() {
 
             </div>
 
-            <Calendar
-              mode="single"
-              selected={date}
-              onSelect={setDate}
-              disabled={(date) => {
+        <Calendar
+  mode="single"
+  selected={date}
+  onSelect={setDate}
+  disabled={(date) => {
+    const today = new Date();
 
-                const today =
-                  new Date();
+    today.setHours(
+      0,
+      0,
+      0,
+      0
+    );
 
-                today.setHours(
-                  0,
-                  0,
-                  0,
-                  0
-                );
+    return date < today;
+  }}
+  initialFocus
+  className="rounded-md border border-gray-200 mx-auto"
+/>
 
-                return date < today;
-              }}
-              initialFocus
-              className="rounded-md border border-gray-200 mx-auto"
-            />
+{date && (
+
+  <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+
+    <p className="text-blue-700 font-medium">
+
+      Selected Date:
+      {" "}
+      {date.toLocaleDateString()}
+
+    </p>
+
+  </div>
+
+)}
 
           </CardContent>
 
         </Card>
 
         {/* TIME */}
-        <Card className="border-gray-200 mb-6">
+       {/* TIME */}
+<Card className="border-gray-200 mb-6">
 
-          <CardContent className="p-6">
+  <CardContent className="p-6">
 
-            <div className="flex items-center gap-2 mb-4">
+    <div className="flex items-center gap-2 mb-4">
 
-              <Clock className="w-5 h-5 text-blue-600" />
+      <Clock className="w-5 h-5 text-blue-600" />
 
-              <h3 className="text-lg text-gray-900">
+      <h3 className="text-lg text-gray-900">
 
-                Select Time
+        Select Time Range
 
-              </h3>
+      </h3>
 
-            </div>
+    </div>
 
-            <div className="grid grid-cols-3 gap-2">
+    <div className="grid grid-cols-2 gap-4">
 
-              {timeSlots.map(
-                (slot) => (
+      <div>
 
-                  <button
-                    key={slot}
-                    onClick={() =>
-                      setTime(slot)
-                    }
-                    className={`p-3 rounded-lg border transition-colors ${
-                      time === slot
-                        ? "bg-blue-600 text-white border-blue-600"
-                        : "bg-white text-gray-700 border-gray-200 hover:border-blue-300"
-                    }`}
-                  >
+        <Label>
+          Start Time
+        </Label>
 
-                    {slot}
+        <input
+          type="time"
+          value={startTime}
+          onChange={(e) =>
+            setStartTime(
+              e.target.value
+            )
+          }
+          className="w-full border rounded-lg p-3 mt-2"
+        />
 
-                  </button>
-                )
-              )}
+      </div>
 
-            </div>
+      <div>
 
-          </CardContent>
+        <Label>
+          End Time
+        </Label>
 
-        </Card>
+        <input
+          type="time"
+          value={endTime}
+          onChange={(e) =>
+            setEndTime(
+              e.target.value
+            )
+          }
+          className="w-full border rounded-lg p-3 mt-2"
+        />
+
+      </div>
+
+    </div>
+
+  </CardContent>
+
+</Card>
 
         {/* MESSAGE */}
         <Card className="border-gray-200 mb-6">
@@ -567,9 +632,11 @@ export default function Booking() {
 
                 <span className="text-gray-900">
 
-                  {time}
+  {startTime}
+  {" - "}
+  {endTime}
 
-                </span>
+</span>
 
               </div>
 
@@ -583,8 +650,9 @@ export default function Booking() {
 
                 <span className="text-xl text-blue-600">
 
+                  
                   ₹
-                  {creator.price?.toLocaleString()}
+{calculateAmount().toLocaleString()}
 
                 </span>
 
@@ -610,6 +678,7 @@ export default function Booking() {
         </Button>
 
       </div>
+
 
     </div>
   );

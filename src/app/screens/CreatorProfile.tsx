@@ -36,6 +36,8 @@ import {
   query,
   where,
   getDocs,
+  doc,
+  getDoc,
 } from "firebase/firestore";
 
 
@@ -45,11 +47,14 @@ export default function CreatorProfile() {
 
   const { id } = useParams();
 
-  const [creator, setCreator] =
-    useState<any>(null);
+ const [creator, setCreator] =
+  useState<any>(null);
 
-  const [loading, setLoading] =
-    useState(true);
+const [reviews, setReviews] =
+  useState<any[]>([]);
+
+const [loading, setLoading] =
+  useState(true);
   const isOwner =
     auth.currentUser?.uid === id;
   // 🔥 FETCH CREATOR
@@ -81,6 +86,24 @@ export default function CreatorProfile() {
                 creatorSnap.id,
               ...creatorSnap.data(),
             });
+            const reviewsQuery =
+  query(
+    collection(db, "reviews"),
+    where("creatorId", "==", id)
+  );
+
+const reviewsSnapshot =
+  await getDocs(reviewsQuery);
+
+const reviewsData =
+  reviewsSnapshot.docs.map(
+    (doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    })
+  );
+
+setReviews(reviewsData);
 
           } else {
 
@@ -496,6 +519,65 @@ export default function CreatorProfile() {
         </div>
 
       </div>
+      {/* REVIEWS */}
+<div>
+
+  <h2 className="text-lg text-gray-900 mb-3">
+    Reviews
+  </h2>
+
+  <Card className="border-gray-200">
+
+    <CardContent className="p-4">
+
+      {reviews.length === 0 ? (
+
+        <p className="text-gray-500">
+          No reviews yet
+        </p>
+
+      ) : (
+
+        <div className="space-y-4">
+
+          {reviews.map(
+            (review: any) => (
+
+              <div
+                key={review.id}
+                className="border rounded-lg p-4"
+              >
+
+                <div className="flex justify-between">
+
+                  <h3 className="font-medium">
+                    {review.customerName}
+                  </h3>
+
+                  <span className="text-yellow-500">
+                    {"⭐".repeat(review.rating)}
+                  </span>
+
+                </div>
+
+                <p className="text-gray-600 mt-2">
+                  {review.comment}
+                </p>
+
+              </div>
+
+            )
+          )}
+
+        </div>
+
+      )}
+
+    </CardContent>
+
+  </Card>
+
+</div>
 
 
       {/* FIXED BOTTOM */}

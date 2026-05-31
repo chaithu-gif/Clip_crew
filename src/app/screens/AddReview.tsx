@@ -4,6 +4,8 @@ import { useNavigate, useParams } from "react-router-dom";
 import { db, auth } from "../../firebase";
 
 import {
+   doc,
+  getDoc,
   addDoc,
   collection,
   serverTimestamp,
@@ -25,11 +27,27 @@ export default function AddReview() {
     setComment] =
     useState("");
 
-  const submitReview =
-    async () => {
+ const submitReview =
+  async () => {
 
-      if (!comment.trim())
-        return;
+    if (!comment.trim())
+      return;
+
+    try {
+
+      const userDoc =
+        await getDoc(
+          doc(
+            db,
+            "users",
+            auth.currentUser!.uid
+          )
+        );
+
+      const userData =
+        userDoc.data();
+      console.log("USER DOC:", userData);
+console.log("NAME:", userData?.name);
 
       await addDoc(
         collection(
@@ -38,13 +56,18 @@ export default function AddReview() {
         ),
         {
           creatorId,
+
           customerId:
             auth.currentUser?.uid,
+
           customerName:
-            auth.currentUser?.displayName ||
+            userData?.name ||
             "Customer",
+
           rating,
+
           comment,
+
           createdAt:
             serverTimestamp(),
         }
@@ -55,7 +78,16 @@ export default function AddReview() {
       );
 
       navigate(-1);
-    };
+
+    } catch (error) {
+
+      console.log(error);
+
+      alert(
+        "Failed to add review"
+      );
+    }
+  };
 
   return (
     <div className="min-h-screen p-6">
