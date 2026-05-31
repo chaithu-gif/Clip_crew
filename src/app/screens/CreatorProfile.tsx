@@ -167,10 +167,10 @@ setReviews(reviewsData);
 
 
   return (
-    <div className="min-h-screen bg-white pb-24">
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-pink-50 pb-24">
 
       {/* HEADER */}
-      <div className="bg-blue-600 text-white p-6">
+      <div className="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 text-white p-8 rounded-b-3xl shadow-lg">
 
         <button
           onClick={() =>
@@ -276,7 +276,7 @@ setReviews(reviewsData);
       <div className="p-6 space-y-6">
 
         {/* LOCATION & PRICE */}
-        <Card className="border-gray-200">
+        <Card className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-lg border-white/50">
 
           <CardContent className="p-4">
 
@@ -306,7 +306,7 @@ setReviews(reviewsData);
 
                 </div>
 
-                <div className="text-2xl text-blue-600">
+                <div className="text-2xl font-bold bg-gradient-to-r from-purple-600 via-pink-500 to-orange-400 bg-clip-text text-transparent">
 
                   ₹
                   {creator.price?.toLocaleString() || 0}
@@ -331,8 +331,7 @@ setReviews(reviewsData);
 
           </h2>
 
-          <Card className="border-gray-200">
-
+<Card className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-lg border-white/50">
             <CardContent className="p-4">
 
               <p className="text-gray-700 leading-relaxed">
@@ -380,7 +379,7 @@ setReviews(reviewsData);
 
               <TabsTrigger
                 value="images"
-                className="flex-1"
+                className="flex-1 data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-500 data-[state=active]:via-pink-500 data-[state=active]:to-orange-400 data-[state=active]:text-white"
               >
 
                 Images (
@@ -437,15 +436,20 @@ setReviews(reviewsData);
 
 
               {allMedia.length === 0 && (
+  <Card className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-lg border-white/50">
+    <CardContent className="p-10 text-center">
+      <div className="text-5xl mb-4">📸</div>
 
-                <p className="text-center text-gray-500 py-8">
+      <h3 className="text-xl font-semibold text-gray-900 mb-2">
+        Portfolio Coming Soon
+      </h3>
 
-                  No portfolio items yet
-
-                </p>
-
-              )}
-
+      <p className="text-gray-500">
+        This creator has not uploaded portfolio items yet.
+      </p>
+    </CardContent>
+  </Card>
+)}
             </TabsContent>
 
 
@@ -519,55 +523,86 @@ setReviews(reviewsData);
         </div>
 
       </div>
-      {/* REVIEWS */}
+     {/* REVIEWS */}
 <div>
+  <div className="flex items-center justify-between mb-4">
 
-  <h2 className="text-lg text-gray-900 mb-3">
-    Reviews
-  </h2>
+    <h2 className="text-2xl font-bold text-gray-900">
+      Reviews
+    </h2>
 
-  <Card className="border-gray-200">
+    <div className="px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-sm">
+      {reviews.length} Reviews
+    </div>
 
-    <CardContent className="p-4">
+  </div>
+
+  <Card className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-lg border-white/50">
+
+    <CardContent className="p-6">
 
       {reviews.length === 0 ? (
 
-        <p className="text-gray-500">
-          No reviews yet
-        </p>
+        <div className="text-center py-8">
+
+          <div className="text-5xl mb-3">⭐</div>
+
+          <p className="text-gray-500">
+            No reviews yet. Be the first to review!
+          </p>
+
+        </div>
 
       ) : (
 
         <div className="space-y-4">
 
-          {reviews.map(
-            (review: any) => (
+          {reviews.map((review: any) => (
 
-              <div
-                key={review.id}
-                className="border rounded-lg p-4"
-              >
+            <div
+              key={review.id}
+              className="
+                bg-white
+                rounded-2xl
+                shadow-sm
+                border
+                border-gray-100
+                p-5
+                hover:shadow-md
+                transition
+              "
+            >
 
-                <div className="flex justify-between">
+              <div className="flex justify-between items-center mb-2">
 
-                  <h3 className="font-medium">
+                <div>
+                  <h3 className="font-semibold text-gray-900">
                     {review.customerName}
                   </h3>
-
-                  <span className="text-yellow-500">
-                    {"⭐".repeat(review.rating)}
-                  </span>
-
                 </div>
 
-                <p className="text-gray-600 mt-2">
-                  {review.comment}
-                </p>
+                <div className="flex">
+                  {Array(review.rating)
+                    .fill(0)
+                    .map((_, index) => (
+                      <span
+                        key={index}
+                        className="text-yellow-400 text-lg"
+                      >
+                        ★
+                      </span>
+                    ))}
+                </div>
 
               </div>
 
-            )
-          )}
+              <p className="text-gray-600 leading-relaxed">
+                {review.comment}
+              </p>
+
+            </div>
+
+          ))}
 
         </div>
 
@@ -576,7 +611,6 @@ setReviews(reviewsData);
     </CardContent>
 
   </Card>
-
 </div>
 
 
@@ -603,27 +637,43 @@ setReviews(reviewsData);
           </Button>
 
 {/* FIXED BOTTOM */}
-<div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4">
+<div className="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t p-4 z-50">
 
-  <div className="flex gap-3 max-w-2xl mx-auto">
+  <div className="flex gap-3 max-w-3xl mx-auto">
 
     {isOwner ? (
 
-  <Button
-    className="w-full bg-amber-500 hover:bg-amber-600 text-white"
-    onClick={() =>
-      navigate("/creator-setup")
-    }
-  >
-    Edit Profile
-  </Button>
+      <Button
+        className="
+          w-full
+          rounded-full
+          bg-gradient-to-r
+          from-purple-500
+          via-pink-500
+          to-orange-400
+          hover:from-purple-600
+          hover:via-pink-600
+          hover:to-orange-500
+          text-white
+        "
+        onClick={() =>
+          navigate("/creator-setup")
+        }
+      >
+        Edit Profile
+      </Button>
 
-) : (
+    ) : (
 
       <>
         <Button
           variant="outline"
-          className="flex-1 border-blue-600 text-blue-600 hover:bg-blue-50"
+          className="
+            flex-1
+            rounded-full
+            border-purple-500
+            text-purple-600
+          "
           onClick={() =>
             navigate(`/chat/${creator.id}`)
           }
@@ -633,7 +683,18 @@ setReviews(reviewsData);
         </Button>
 
         <Button
-          className="flex-1 bg-blue-600 hover:bg-blue-700"
+          className="
+            flex-1
+            rounded-full
+            bg-gradient-to-r
+            from-purple-500
+            via-pink-500
+            to-orange-400
+            hover:from-purple-600
+            hover:via-pink-600
+            hover:to-orange-500
+            text-white
+          "
           onClick={() =>
             navigate(`/booking/${creator.id}`)
           }
@@ -644,15 +705,20 @@ setReviews(reviewsData);
         <Button
   variant="outline"
   onClick={() =>
-    navigate(
-      `/review/${creator.id}`
-    )
+    navigate(`/review/${creator.id}`)
   }
+  className="
+    flex-1
+    rounded-full
+    border-yellow-500
+    text-yellow-600
+    hover:bg-yellow-50
+    transition-all
+  "
 >
-  Add Review
+  ⭐ Review
 </Button>
       </>
-      
 
     )}
 

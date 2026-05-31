@@ -247,62 +247,44 @@ export default function Categories() {
 
 
   return (
-    <div className="min-h-screen bg-white">
+  <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-pink-50 p-6">
 
-      {/* HEADER */}
-      <div className="bg-blue-600 text-white p-6 pb-8">
+    {/* HEADER */}
+<div className="bg-white/80 backdrop-blur-md rounded-full px-8 py-4 shadow-lg flex items-center justify-between mb-6">
 
-        <div className="flex items-center justify-between mb-6">
+  {/* LEFT */}
+  <div className="flex items-center gap-3">
+    <Camera className="w-6 h-6 text-purple-600" />
 
-          <div className="flex items-center gap-3">
+    <h1 className="fancy-heading text-3xl text-gray-900">
+      Clip Crew
+    </h1>
+  </div>
 
-            <Camera className="w-6 h-6" />
+  {/* RIGHT */}
+  <button
+    onClick={() => {
+      if (role === "creator") {
+        navigate("/dashboard");
+      } else {
+        navigate("/customer-dashboard");
+      }
+    }}
+    className="p-2 rounded-full hover:bg-purple-100 transition"
+  >
+    <User className="w-6 h-6 text-gray-700" />
+  </button>
 
-            <h1 className="text-2xl">
-
-              Clip Crew
-
-            </h1>
-
-          </div>
-
-
-          {/* DASHBOARD ICON */}
-          <button
-            onClick={() => {
-
-              if (
-                role === "creator"
-              ) {
-
-                navigate(
-                  "/dashboard"
-                );
-
-              } else {
-
-                navigate(
-                  "/customer-dashboard"
-                );
-
-              }
-
-            }}
-            className="p-2 hover:bg-blue-500 rounded-full transition-colors"
-          >
-
-            <User className="w-6 h-6" />
-
-          </button>
-
-        </div>
+</div>
+        
 
 
         {/* SEARCH */}
+                <div className="max-w-7xl mx-auto mb-6">
+
         <div className="relative">
 
-          <Search className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
-
+<Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
           <Input
             placeholder="Search creators..."
             value={searchTerm}
@@ -311,7 +293,7 @@ export default function Categories() {
                 e.target.value
               )
             }
-            className="pl-10 bg-white text-black"
+      className="pl-12 bg-white/90 text-black rounded-2xl border-0 shadow-md h-14"
           />
 
         </div>
@@ -341,7 +323,7 @@ export default function Categories() {
                   className={`px-4 py-2 rounded-full whitespace-nowrap transition-colors ${
                     selectedCategory ===
                     category
-                      ? "bg-blue-600 text-white"
+                      ? "bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 text-white shadow-md"
                       : "bg-gray-100 text-gray-700"
                   }`}
                 >
@@ -367,7 +349,7 @@ export default function Categories() {
               className={`p-2 rounded-lg ${
                 viewMode ===
                 "grid"
-                  ? "bg-blue-600 text-white"
+                      ? "bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 text-white shadow-md"
                   : "bg-gray-100 text-gray-700"
               }`}
             >
@@ -386,7 +368,7 @@ export default function Categories() {
               className={`p-2 rounded-lg ${
                 viewMode ===
                 "list"
-                  ? "bg-blue-600 text-white"
+                  ? "bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 text-white shadow-md"
                   : "bg-gray-100 text-gray-700"
               }`}
             >
@@ -498,7 +480,7 @@ export default function Categories() {
                           </div>
 
 
-                          <Badge className="bg-blue-100 text-blue-700">
+                          <Badge className="bg-purple-100 text-purple-700">
 
                             {creator.category}
 
@@ -547,7 +529,7 @@ export default function Categories() {
                         {/* PRICE */}
                         <div className="flex justify-between items-center">
 
-                          <span className="text-blue-600 text-lg">
+                          <span className="bg-gradient-to-r from-purple-600 via-pink-500 to-orange-400 bg-clip-text text-transparent text-xl font-bold">
 
                             ₹
                             {creator.price?.toLocaleString()}
@@ -557,7 +539,7 @@ export default function Categories() {
 
                           <Button
                             size="sm"
-                            className="bg-blue-600 hover:bg-blue-700"
+                            className="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 hover:from-purple-600 hover:via-pink-600 hover:to-orange-500 text-white rounded-full"
                           >
 
                             View Profile
@@ -582,5 +564,7 @@ export default function Categories() {
       </div>
 
     </div>
+    
   );
+
 }

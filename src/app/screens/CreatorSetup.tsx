@@ -200,19 +200,16 @@ export default function CreatorSetup() {
 
 
   return (
-    <div className="min-h-screen bg-white p-6">
-
+<div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-pink-50 p-6">
       {/* HEADER */}
       <div className="flex items-center gap-3 mb-8 pt-4">
 
-        <div className="bg-blue-600 p-2 rounded-lg">
-
+<div className="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 p-3 rounded-xl shadow-md">
           <Camera className="w-6 h-6 text-white" />
 
         </div>
 
-        <h1 className="text-2xl text-gray-900">
-
+<h1 className="text-4xl font-bold text-gray-900">
           Creator Setup
 
         </h1>
@@ -221,8 +218,15 @@ export default function CreatorSetup() {
 
 
       {/* CARD */}
-      <Card className="max-w-md mx-auto">
-
+<Card className="
+max-w-xl
+mx-auto
+bg-white/80
+backdrop-blur-sm
+rounded-3xl
+shadow-xl
+border-white/50
+">
         <CardHeader>
 
           <CardTitle>
@@ -257,8 +261,13 @@ export default function CreatorSetup() {
                   onChange={(e) =>
                     setName(e.target.value)
                   }
-                  className="pl-10"
-                  required
+                  className="
+pl-10
+rounded-2xl
+h-12
+border-gray-200
+focus:border-purple-500
+"required
                 />
 
               </div>
@@ -285,8 +294,13 @@ export default function CreatorSetup() {
                       e.target.value
                     )
                   }
-                  className="pl-10"
-                  required
+                  className="
+pl-10
+rounded-2xl
+h-12
+border-gray-200
+focus:border-purple-500
+"required
                 />
 
               </div>
@@ -309,7 +323,13 @@ export default function CreatorSetup() {
                     e.target.value
                   )
                 }
-                required
+                className="
+pl-10
+rounded-2xl
+h-12
+border-gray-200
+focus:border-purple-500
+"required
               />
 
             </div>
@@ -331,9 +351,16 @@ export default function CreatorSetup() {
                     e.target.value
                   )
                 }
-                required
+                className="
+pl-10
+rounded-2xl
+h-12
+border-gray-200
+focus:border-purple-500
+"
+ required
               />
-
+ 
             </div>
 
 
@@ -357,7 +384,13 @@ export default function CreatorSetup() {
                       e.target.value
                     )
                   }
-                  className="pl-10"
+                  className="
+pl-10
+rounded-2xl
+h-12
+border-gray-200
+focus:border-purple-500
+"
                   required
                 />
                 
@@ -399,8 +432,27 @@ export default function CreatorSetup() {
             <div className="space-y-2">
 
               <Label>
-                Profile Image URL
+                Profile Photo URL
               </Label>
+              {profileImage && (
+  <div className="flex justify-center mt-4">
+
+    <img
+      src={profileImage}
+      alt="Preview"
+      className="
+        w-24
+        h-24
+        rounded-full
+        object-cover
+        border-4
+        border-white
+        shadow-lg
+      "
+    />
+
+  </div>
+)}
 
               <div className="relative">
 
@@ -414,7 +466,13 @@ export default function CreatorSetup() {
                       e.target.value
                     )
                   }
-                  className="pl-10"
+                  className="
+pl-10
+rounded-2xl
+h-12
+border-gray-200
+focus:border-purple-500
+"
                   required
                 />
 
@@ -442,8 +500,16 @@ export default function CreatorSetup() {
                       e.target.value
                     )
                   }
-                  className="w-full border rounded-md p-3 pl-10"
-                  rows={4}
+className="
+w-full
+rounded-2xl
+border
+border-gray-200
+p-4
+pl-10
+focus:border-purple-500
+outline-none
+"                  rows={4}
                   required
                 />
 
@@ -455,8 +521,20 @@ export default function CreatorSetup() {
             {/* BUTTON */}
             <Button
               type="submit"
-              className="w-full bg-blue-600 hover:bg-blue-700"
-              disabled={loading}
+className="
+w-full
+h-14
+rounded-full
+bg-gradient-to-r
+from-purple-500
+via-pink-500
+to-orange-400
+hover:from-purple-600
+hover:via-pink-600
+hover:to-orange-500
+text-white
+shadow-lg
+"              disabled={loading}
             >
 
               {loading

@@ -2,6 +2,8 @@ import { createBrowserRouter } from "react-router-dom";
 
 import Splash from "./screens/Splash";
 
+import Home from "./screens/Home";
+
 import Login from "./screens/Login";
 
 import Register from "./screens/Register";
@@ -21,6 +23,11 @@ import CreatorSetup from "./screens/CreatorSetup";
 import PortfolioUpload from "./screens/PortfolioUpload";
 
 import CustomerDashboard from "./screens/CustomerDashboard";
+
+import AboutUs from "./screens/AboutUs";
+
+import ContactUs from "./screens/ContactUs";
+
 import Chat from "./screens/Chat";
 import CreatorMessages from "./screens/CreatorMessages";
 import CreatorChat from "./screens/CreatorChat";
@@ -32,8 +39,13 @@ import CustomerProfile from "./screens/CustomerProfile";
 export const router =
   createBrowserRouter([
 
+   
     {
       path: "/",
+      element: <Home />,
+    },
+     {
+      path: "/splash",
       element: <Splash />,
     },
 
@@ -94,6 +106,17 @@ export const router =
       element:
         <PortfolioUpload />,
     },
+
+    {
+      path: "/about",
+      element: <AboutUs />,
+    },
+
+    {
+      path: "/contact",
+      element: <ContactUs />,
+    },
+
     {
   path: "/chat/:creatorId",
   element: <Chat />,

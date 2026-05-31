@@ -196,10 +196,21 @@ export default function Chat() {
 await setDoc(
   doc(db, "chats", chatId),
   {
-    customerId: currentUser.uid,
-    creatorId: creatorId,
-    lastMessage: message,
-    updatedAt: serverTimestamp(),
+    customerId:
+      currentUser.uid,
+
+    customerName:
+      currentUser.displayName ||
+      "Customer",
+
+    creatorId:
+      creatorId,
+
+    lastMessage:
+      message,
+
+    updatedAt:
+      serverTimestamp(),
   },
   { merge: true }
 );
@@ -259,14 +270,12 @@ await setDoc(
     <div className="min-h-screen bg-gray-100 flex flex-col">
 
       {/* HEADER */}
-      <div className="bg-blue-600 text-white p-4 flex items-center gap-4">
-
+<div className="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 text-white p-4 flex items-center gap-4 shadow-lg">
         <button
           onClick={() =>
             navigate(-1)
           }
-          className="p-2 hover:bg-blue-500 rounded-full"
-        >
+className="p-2 hover:bg-white/20 rounded-full transition"        >
 
           <ArrowLeft className="w-5 h-5" />
 
@@ -277,12 +286,16 @@ await setDoc(
         {creator?.profileImage && (
 
           <img
-            src={
-              creator.profileImage
-            }
-            alt=""
-            className="w-12 h-12 rounded-full object-cover"
-          />
+  src={
+    creator?.profileImage?.trim()
+      ? creator.profileImage
+      : `https://ui-avatars.com/api/?name=${encodeURIComponent(
+          creator?.name || "Creator"
+        )}&background=7c3aed&color=fff`
+  }
+  alt=""
+  className="w-12 h-12 rounded-full object-cover border-2 border-white"
+/>
 
         )}
 
@@ -311,11 +324,17 @@ await setDoc(
 
         {messages.length === 0 && (
 
-          <div className="text-center text-gray-500 mt-10">
+          <div className="text-center mt-16">
+  <div className="text-6xl mb-4">💬</div>
 
-            Start conversation 👋
+  <h3 className="text-xl font-semibold text-gray-800">
+    Start Conversation
+  </h3>
 
-          </div>
+  <p className="text-gray-500 mt-2">
+    Send your first message to the creator.
+  </p>
+</div>
 
         )}
 
@@ -341,8 +360,8 @@ await setDoc(
                 <div
                   className={`max-w-[75%] px-4 py-2 rounded-2xl ${
                     isMine
-                      ? "bg-blue-600 text-white"
-                      : "bg-white border"
+? "bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 text-white shadow-md"     
+                 : "bg-white border border-gray-200 shadow-sm"
                   }`}
                 >
 
@@ -386,8 +405,17 @@ await setDoc(
           onClick={
             sendMessage
           }
-          className="bg-blue-600 hover:bg-blue-700"
-        >
+className="
+bg-gradient-to-r
+from-purple-500
+via-pink-500
+to-orange-400
+hover:from-purple-600
+hover:via-pink-600
+hover:to-orange-500
+text-white
+rounded-xl
+"        >
 
           <Send className="w-4 h-4" />
 

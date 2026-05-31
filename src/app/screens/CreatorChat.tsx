@@ -26,6 +26,7 @@ import {
   addDoc,
   doc,
   getDoc,
+  updateDoc,
   onSnapshot,
   orderBy,
   query,
@@ -148,40 +149,82 @@ export default function CreatorChat() {
         return;
 
       await addDoc(
-        collection(
-          db,
-          "chats",
-          chatId!,
-          "messages"
-        ),
-        {
-          text: message,
+  collection(
+    db,
+    "chats",
+    chatId!,
+    "messages"
+  ),
+  {
+    text: message,
 
-          senderId:
-            auth.currentUser?.uid,
+    senderId:
+      auth.currentUser?.uid,
 
-          createdAt:
-            serverTimestamp(),
-        }
-      );
+    receiverId:
+      customer?.uid,
+
+    customerId:
+      customer?.uid,
+
+    creatorId:
+      auth.currentUser?.uid,
+
+    createdAt:
+      serverTimestamp(),
+  }
+);
+await updateDoc(
+  doc(
+    db,
+    "chats",
+    chatId!
+  ),
+  {
+    lastMessage:
+      message,
+    updatedAt:
+      serverTimestamp(),
+  }
+);
 
       setMessage("");
     };
 
   return (
-    <div className="min-h-screen bg-gray-100 flex flex-col">
-
+<div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-pink-50 flex flex-col">
       {/* HEADER */}
-      <div className="bg-blue-600 text-white p-4 flex items-center gap-3">
-
+<div className="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 text-white p-4 flex items-center gap-3 shadow-lg">
         <button
-          onClick={() =>
-            navigate(-1)
-          }
-        >
+  onClick={() => navigate(-1)}
+  className="p-2 rounded-full hover:bg-white/20 transition"
+>
           <ArrowLeft />
         </button>
+        <div className="flex items-center gap-3">
+<div className="w-12 h-12 rounded-full overflow-hidden bg-white">
 
+  {customer?.profileImage ? (
+
+    <img
+      src={customer.profileImage}
+      alt=""
+      className="w-full h-full object-cover"
+    />
+
+  ) : (
+
+    <div className="w-full h-full flex items-center justify-center text-purple-600 font-bold">
+      {customer?.name?.charAt(0)}
+    </div>
+
+  )}
+  <p className="text-white/80 text-sm">
+  Customer
+</p>
+
+</div>
+</div>
         <div>
 
           <h2 className="text-lg font-semibold">
@@ -197,7 +240,25 @@ export default function CreatorChat() {
 
       {/* MESSAGES */}
       <div className="flex-1 p-4 overflow-y-auto space-y-3">
+        {messages.length === 0 && (
 
+  <div className="text-center mt-20">
+
+    <div className="text-6xl mb-4">
+      💬
+    </div>
+
+    <h3 className="text-xl font-semibold text-gray-800">
+      Start Conversation
+    </h3>
+
+    <p className="text-gray-500 mt-2">
+      Reply to your customer here.
+    </p>
+
+  </div>
+
+)}
         {messages.map(
           (msg: any) => {
 
@@ -219,8 +280,8 @@ export default function CreatorChat() {
                 <div
                   className={`px-4 py-2 rounded-2xl max-w-[75%] ${
                     isMine
-                      ? "bg-blue-600 text-white"
-                      : "bg-white border"
+  ? "bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 text-white shadow-md"
+  : "bg-white border border-gray-200 shadow-sm"
                   }`}
                 >
 
@@ -237,8 +298,7 @@ export default function CreatorChat() {
       </div>
 
       {/* INPUT */}
-      <div className="bg-white border-t p-4 flex gap-2">
-
+<div className="bg-white/90 backdrop-blur-md border-t p-4 flex gap-2">
         <Input
           value={message}
           onChange={(e) =>
@@ -250,10 +310,18 @@ export default function CreatorChat() {
         />
 
         <Button
-          onClick={
-            sendMessage
-          }
-        >
+  onClick={sendMessage}
+  className="
+    bg-gradient-to-r
+    from-purple-500
+    via-pink-500
+    to-orange-400
+    hover:from-purple-600
+    hover:via-pink-600
+    hover:to-orange-500
+    text-white
+  "
+>
 
           <Send className="w-4 h-4" />
 

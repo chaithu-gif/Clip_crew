@@ -342,10 +342,10 @@ totalAmount:
 };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-pink-50">
 
       {/* HEADER */}
-      <div className="bg-blue-600 text-white p-6">
+      <div className="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 text-white p-8 rounded-b-3xl shadow-lg">
 
         <button
           onClick={() =>
@@ -358,7 +358,7 @@ totalAmount:
 
         </button>
 
-        <h1 className="text-2xl mb-1">
+        <h1 className="fancy-heading text-4xl mb-2">
 
           Book Service
 
@@ -376,17 +376,33 @@ totalAmount:
       <div className="p-6 -mt-4">
 
         {/* CREATOR INFO */}
-        <Card className="border-gray-200 shadow-sm mb-6">
+        <Card className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-lg border-white/50 mb-6">
 
           <CardContent className="p-4">
 
             <div className="flex gap-4">
 
-              <div className="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center text-white text-xl shrink-0">
+              <div className="w-16 h-16 rounded-2xl overflow-hidden bg-gray-100 shrink-0">
 
-                {creator.name?.charAt(0)}
+  <img
+    src={
+      creator.profileImage?.trim()
+        ? creator.profileImage
+        : `https://ui-avatars.com/api/?name=${encodeURIComponent(
+            creator.name || "Creator"
+          )}&background=7c3aed&color=fff&size=200`
+    }
+    alt={creator.name}
+    className="w-full h-full object-cover"
+    onError={(e) => {
+      e.currentTarget.src =
+        `https://ui-avatars.com/api/?name=${encodeURIComponent(
+          creator.name || "Creator"
+        )}&background=7c3aed&color=fff&size=200`;
+    }}
+  />
 
-              </div>
+</div>
 
               <div className="flex-1">
 
@@ -402,12 +418,18 @@ totalAmount:
 
                 </p>
 
-                <p className="text-xl text-blue-600">
-
-                  ₹
-                  {creator.price?.toLocaleString()}
-
-                </p>
+                <p className="
+  text-2xl
+  font-bold
+  bg-gradient-to-r
+  from-purple-600
+  via-pink-500
+  to-orange-400
+  bg-clip-text
+  text-transparent
+">
+  ₹{creator.price?.toLocaleString()}
+</p>
 
               </div>
 
@@ -424,7 +446,7 @@ totalAmount:
 
             <div className="flex items-center gap-2 mb-4">
 
-              <CalendarIcon className="w-5 h-5 text-blue-600" />
+              <CalendarIcon className="w-5 h-5 text-pink-500" />
 
               <h3 className="text-lg text-gray-900">
 
@@ -456,9 +478,9 @@ totalAmount:
 
 {date && (
 
-  <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+  <div className="mt-4 p-3 bg-purple-50 border border-purple-200 rounded-lg">
 
-    <p className="text-blue-700 font-medium">
+    <p className="text-purple-700 font-medium">
 
       Selected Date:
       {" "}
@@ -482,7 +504,7 @@ totalAmount:
 
     <div className="flex items-center gap-2 mb-4">
 
-      <Clock className="w-5 h-5 text-blue-600" />
+      <Clock className="w-5 h-5 text-pink-500" />
 
       <h3 className="text-lg text-gray-900">
 
@@ -545,8 +567,7 @@ totalAmount:
 
             <div className="flex items-center gap-2 mb-4">
 
-              <MessageSquare className="w-5 h-5 text-blue-600" />
-
+<MessageSquare className="w-5 h-5 text-pink-500" />
               <Label
                 htmlFor="message"
                 className="text-lg text-gray-900"
@@ -648,7 +669,7 @@ totalAmount:
 
                 </span>
 
-                <span className="text-xl text-blue-600">
+                <span className="text-2xl font-bold bg-gradient-to-r from-purple-600 via-pink-500 to-orange-400 bg-clip-text text-transparent">
 
                   
                   ₹
@@ -668,7 +689,7 @@ totalAmount:
         <Button
           onClick={handleBooking}
           disabled={bookingLoading}
-          className="w-full bg-blue-600 hover:bg-blue-700 h-12 text-lg"
+          className="w-full bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 hover:from-purple-600 hover:via-pink-600 hover:to-orange-500 text-white h-14 text-lg rounded-full shadow-lg"
         >
 
           {bookingLoading

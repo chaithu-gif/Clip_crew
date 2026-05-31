@@ -288,24 +288,22 @@ const updateBookingStatus =
     <div className="min-h-screen bg-gray-50">
 
       {/* HEADER */}
-      <div className="bg-blue-600 text-white p-6">
-
+<div className="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 text-white p-6 shadow-lg">
         <div className="flex items-center justify-between">
 
           <div className="flex items-center gap-3">
 
             {/* PROFILE IMAGE */}
-            <div className="w-14 h-14 rounded-full overflow-hidden bg-white">
-
+<div className="w-full h-full flex items-center justify-center text-purple-600 text-xl font-bold">
               {creator?.profileImage ? (
 
-                <img
-                  src={
-                    creator.profileImage
-                  }
-                  alt=""
-                  className="w-full h-full object-cover"
-                />
+                <div className="w-20 h-20 rounded-full overflow-hidden border-4 border-white shadow-lg">
+  <img
+    src={creator.profileImage}
+    alt=""
+    className="w-full h-full object-cover"
+  />
+</div>
 
               ) : (
 
@@ -347,8 +345,7 @@ const updateBookingStatus =
             onClick={
               handleLogout
             }
-            className="p-2 hover:bg-blue-500 rounded-lg transition-colors"
-          >
+className="p-2 hover:bg-white/20 rounded-xl transition"          >
 
             <LogOut className="w-5 h-5" />
 
@@ -365,14 +362,13 @@ const updateBookingStatus =
         {/* STATS */}
         <div className="grid grid-cols-2 gap-4">
 
-          <Card>
+          <Card className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-lg border-white/50">
 
             <CardContent className="p-4">
 
               <div className="flex items-center gap-3">
 
-                <Calendar className="w-8 h-8 text-blue-600" />
-
+<Calendar className="w-8 h-8 text-purple-600" />
                 <div>
 
                   <p className="text-gray-500 text-sm">
@@ -398,14 +394,13 @@ const updateBookingStatus =
           </Card>
 
 
-          <Card>
+          <Card className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-lg border-white/50">
 
             <CardContent className="p-4">
 
               <div className="flex items-center gap-3">
 
-                <IndianRupee className="w-8 h-8 text-green-600" />
-
+<IndianRupee className="w-8 h-8 text-pink-600" />
                 <div>
 
                   <p className="text-gray-500 text-sm">
@@ -414,14 +409,18 @@ const updateBookingStatus =
 
                   </p>
 
-                  <h2 className="text-2xl">
-
-                    ₹
-                    {
-                      creator?.price
-                    }
-
-                  </h2>
+                  <h2 className="
+text-3xl
+font-bold
+bg-gradient-to-r
+from-purple-600
+via-pink-500
+to-orange-400
+bg-clip-text
+text-transparent
+">
+  ₹{creator?.price}
+</h2>
 
                 </div>
 
@@ -430,12 +429,35 @@ const updateBookingStatus =
             </CardContent>
 
           </Card>
+          <Card className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-lg border-white/50">
+  <CardContent className="p-4">
+
+    <div className="flex items-center gap-3">
+
+      <span className="text-3xl">
+        ⭐
+      </span>
+
+      <div>
+        <p className="text-gray-500 text-sm">
+          Rating
+        </p>
+
+        <h2 className="text-2xl">
+          {creator?.rating || 0}
+        </h2>
+      </div>
+
+    </div>
+
+  </CardContent>
+</Card>
 
         </div>
 
 
         {/* ACTIONS */}
-        <Card>
+        <Card className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-lg border-white/50">
 
           <CardContent className="p-6">
 
@@ -454,11 +476,17 @@ const updateBookingStatus =
                     "/portfolio-upload"
                   )
                 }
-                className="flex flex-col items-center gap-2 p-4 bg-gray-100 hover:bg-gray-200 rounded-xl transition-colors"
-              >
+className="
+flex flex-col items-center gap-2 p-5
+bg-white
+rounded-2xl
+border border-gray-100
+shadow-sm
+hover:shadow-lg
+transition-all
+"              >
 
-                <Upload className="w-6 h-6 text-blue-600" />
-
+<Upload className="w-6 h-6 text-purple-600" />
                 <span>
 
                   Portfolio
@@ -478,8 +506,7 @@ const updateBookingStatus =
                 className="flex flex-col items-center gap-2 p-4 bg-gray-100 hover:bg-gray-200 rounded-xl transition-colors"
               >
 
-                <Camera className="w-6 h-6 text-blue-600" />
-
+<Camera className="w-6 h-6 text-pink-600" />
                 <span>
 
                   View Profile
@@ -496,8 +523,7 @@ const updateBookingStatus =
   }
   className="flex flex-col items-center gap-2 p-4 bg-gray-100 hover:bg-gray-200 rounded-xl transition-colors"
 >
-  <MessageCircle className="w-6 h-6 text-green-600" />
-
+<MessageCircle className="w-6 h-6 text-orange-500" />
   <span>
     Messages
   </span>
@@ -511,7 +537,7 @@ const updateBookingStatus =
 
 
         {/* BOOKINGS */}
-        <Card>
+        <Card className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-lg border-white/50">
 
           <CardContent className="p-6">
 
@@ -541,8 +567,16 @@ const updateBookingStatus =
                       key={
                         booking.id
                       }
-                      className="border rounded-xl p-4"
-                    >
+className="
+bg-white
+rounded-2xl
+border
+border-gray-100
+p-5
+shadow-sm
+hover:shadow-md
+transition
+"                    >
 
                       <div className="flex justify-between items-start">
 
@@ -573,16 +607,8 @@ const updateBookingStatus =
 </div>
 
                           <p className="text-sm text-gray-500">
-
-                            {
-                              booking.date
-                            }{" "}
-                            at{" "}
-                            {
-                              booking.time
-                            }
-
-                          </p>
+  {booking.date} • {booking.startTime} - {booking.endTime}
+</p>
 
                         </div>
 

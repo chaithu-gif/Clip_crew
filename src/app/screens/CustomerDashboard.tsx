@@ -269,8 +269,7 @@ export default function CustomerDashboard() {
     <div className="min-h-screen bg-gray-50">
 
       {/* HEADER */}
-      <div className="bg-blue-600 text-white p-6">
-
+<div className="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 text-white p-6 shadow-lg">
         <div className="flex items-center justify-between">
 
           <div className="flex items-center gap-3">
@@ -327,8 +326,7 @@ export default function CustomerDashboard() {
             onClick={
               handleLogout
             }
-            className="p-2 hover:bg-blue-500 rounded-lg transition-colors"
-          >
+className="p-2 hover:bg-white/20 rounded-xl transition"          >
 
             <LogOut className="w-5 h-5" />
 
@@ -343,14 +341,12 @@ export default function CustomerDashboard() {
       <div className="p-6 space-y-6">
 
         {/* STATS */}
-        <Card>
-
+<Card className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-lg border-white/50">
           <CardContent className="p-6">
 
             <div className="flex items-center gap-4">
 
-              <Calendar className="w-10 h-10 text-blue-600" />
-
+<Calendar className="w-10 h-10 text-purple-600" />
               <div>
 
                 <p className="text-gray-500">
@@ -388,11 +384,17 @@ export default function CustomerDashboard() {
 
             {bookings.length === 0 ? (
 
-              <p className="text-gray-500">
+              <div className="text-center py-10">
 
-                No bookings yet
+  <div className="text-5xl mb-3">
+    📅
+  </div>
 
-              </p>
+  <p className="text-gray-500">
+    No bookings yet
+  </p>
+
+</div>
 
             ) : (
 
@@ -405,8 +407,16 @@ export default function CustomerDashboard() {
                       key={
                         booking.id
                       }
-                      className="border rounded-xl p-4"
-                    >
+className="
+bg-white
+rounded-2xl
+border
+border-gray-100
+p-5
+shadow-sm
+hover:shadow-md
+transition
+"                    >
 
                       <div className="flex justify-between items-start mb-3">
 
@@ -465,9 +475,7 @@ export default function CustomerDashboard() {
 
                           <span>
 
-                            {
-                              booking.time
-                            }
+                            {booking.startTime} - {booking.endTime}
 
                           </span>
 
@@ -483,8 +491,19 @@ export default function CustomerDashboard() {
                             `/creator/${booking.creatorId}`
                           )
                         }
-                        className="w-full mt-4"
-                      >
+className="
+w-full
+mt-4
+rounded-full
+bg-gradient-to-r
+from-purple-500
+via-pink-500
+to-orange-400
+hover:from-purple-600
+hover:via-pink-600
+hover:to-orange-500
+text-white
+"                      >
 
                         <Eye className="w-4 h-4 mr-2" />
 
@@ -511,8 +530,19 @@ export default function CustomerDashboard() {
   onClick={
     handleDeleteAccount
   }
-  className="w-full bg-red-600 hover:bg-red-700 text-white p-3 rounded-xl flex items-center justify-center gap-2 transition-colors"
->
+className="
+w-full
+bg-red-500
+hover:bg-red-600
+text-white
+p-4
+rounded-2xl
+flex
+items-center
+justify-center
+gap-2
+shadow-md
+">
 
   <Trash2 className="w-4 h-4" />
 

@@ -243,49 +243,44 @@ export default function PortfolioUpload() {
 
 
   return (
-    <div className="min-h-screen bg-white">
+  <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-pink-50">
 
-      {/* HEADER */}
-      <div className="bg-blue-600 text-white p-6">
+    {/* HEADER */}
+    <div className="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 text-white p-6 shadow-lg">
 
-        <button
-          onClick={() =>
-            navigate(-1)
-          }
-          className="p-2 hover:bg-blue-500 rounded-full transition-colors mb-4"
-        >
+      <button
+        onClick={() => navigate(-1)}
+        className="p-2 hover:bg-white/20 rounded-full transition mb-4"
+      >
+        <ArrowLeft className="w-5 h-5" />
+      </button>
 
-          <ArrowLeft className="w-5 h-5" />
+      <h1 className="text-3xl font-bold">
+        Portfolio Upload
+      </h1>
 
-        </button>
+      <p className="text-white/80">
+        Add your work links
+      </p>
 
-        <h1 className="text-2xl">
+    </div>
 
-          Portfolio Upload
-
-        </h1>
-
-        <p className="text-blue-100">
-
-          Add your work links
-
-        </p>
-
-      </div>
-
-
-      {/* CONTENT */}
-      <div className="p-6 space-y-6">
+    {/* CONTENT */}
+    <div className="p-6 space-y-6">
 
         {/* IMAGE URL */}
-        <Card>
-
+<Card className="
+bg-white/80
+backdrop-blur-sm
+rounded-3xl
+shadow-lg
+border-white/50
+">
           <CardContent className="p-6 space-y-4">
 
             <div className="flex items-center gap-2">
 
-              <Image className="w-5 h-5 text-blue-600" />
-
+<Image className="w-5 h-5 text-purple-600" />
               <h2 className="text-lg">
 
                 Add Image URL
@@ -309,7 +304,17 @@ export default function PortfolioUpload() {
             <Button
               onClick={addImage}
               disabled={loading}
-              className="w-full"
+              className="
+  w-full
+  rounded-full
+  bg-gradient-to-r
+  from-purple-500
+  via-pink-500
+  to-orange-400
+  hover:from-purple-600
+  hover:via-pink-600
+  hover:to-orange-500
+  text-white"
             >
 
               <Plus className="w-4 h-4 mr-2" />
@@ -324,13 +329,13 @@ export default function PortfolioUpload() {
 
 
         {/* VIDEO URL */}
-        <Card>
+        <Card className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-lg border-white/50">
 
           <CardContent className="p-6 space-y-4">
 
             <div className="flex items-center gap-2">
 
-              <Video className="w-5 h-5 text-blue-600" />
+              <Video className="w-5 h-5 text-pink-600" />
 
               <h2 className="text-lg">
 
@@ -355,7 +360,17 @@ export default function PortfolioUpload() {
             <Button
               onClick={addVideo}
               disabled={loading}
-              className="w-full"
+              className="
+  w-full
+  rounded-full
+  bg-gradient-to-r
+  from-purple-500
+  via-pink-500
+  to-orange-400
+  hover:from-purple-600
+  hover:via-pink-600
+  hover:to-orange-500
+  text-white"
             >
 
               <Plus className="w-4 h-4 mr-2" />
