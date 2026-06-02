@@ -211,6 +211,8 @@ const [endTime, setEndTime] =
             customerId:
               currentUser.uid,
 
+            
+
             customerName:
               userData?.name ||
               "Customer",
@@ -241,10 +243,19 @@ totalAmount:
               creator.price,
 
             status:
-              "pending",
+  "pending",
 
-            createdAt:
-              serverTimestamp(),
+paymentStatus:
+  "unpaid",
+
+refundStatus:
+  "none",
+
+paymentId:
+  "",
+
+createdAt:
+  serverTimestamp(),
           }
         );
 

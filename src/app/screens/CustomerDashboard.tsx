@@ -44,6 +44,7 @@ import {
   where,
   getDocs,
   deleteDoc,
+  updateDoc,
 } from "firebase/firestore";
 
 
@@ -246,7 +247,85 @@ export default function CustomerDashboard() {
         );
       }
     };
+const handlePayment =
+  async (
+    bookingId: string
+  ) => {
 
+    await updateDoc(
+      doc(
+        db,
+        "bookings",
+        bookingId
+      ),
+      {
+        paymentStatus:
+          "paid",
+
+        paymentId:
+          "TEST123",
+
+        status:
+          "confirmed",
+      }
+    );
+
+    alert(
+      "Payment Successful ✅"
+    );
+
+    setBookings(
+      bookings.map(
+        (booking) =>
+          booking.id ===
+          bookingId
+            ? {
+                ...booking,
+                paymentStatus:
+                  "paid",
+                status:
+                  "confirmed",
+              }
+            : booking
+      )
+    );
+  };
+
+  const requestRefund =
+  async (
+    bookingId: string
+  ) => {
+
+    await updateDoc(
+      doc(
+        db,
+        "bookings",
+        bookingId
+      ),
+      {
+        refundStatus:
+          "requested",
+      }
+    );
+
+    alert(
+      "Refund Requested"
+    );
+
+    setBookings(
+      bookings.map(
+        (booking) =>
+          booking.id ===
+          bookingId
+            ? {
+                ...booking,
+                refundStatus:
+                  "requested",
+              }
+            : booking
+      )
+    );
+  };
 
   // 🔥 LOADING
   if (loading) {
@@ -440,14 +519,61 @@ transition
 
                         </div>
 
+<div>
 
-                        <span className="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-sm">
+  <span
+    className={`
+      px-3 py-1
+      rounded-full
+      text-sm
 
-                          {
-                            booking.status
-                          }
+      ${
+        booking.status ===
+        "confirmed"
+          ? "bg-green-100 text-green-700"
+          : "bg-yellow-100 text-yellow-700"
+      }
+    `}
+  >
 
-                        </span>
+    {booking.status}
+
+  </span>
+
+  {booking.paymentStatus ===
+    "paid" && (
+
+    <div className="text-green-600 text-xs mt-1">
+
+      Payment Paid ✅
+
+      {booking.refundStatus ===
+  "requested" && (
+
+  <div className="text-red-600 text-xs mt-1">
+
+    Refund Requested ⏳
+
+  </div>
+  
+
+)}
+
+    </div>
+    
+
+  )}{booking.refundStatus ===
+  "refunded" && (
+
+  <div className="text-green-600 text-sm mt-1">
+
+    Refund Completed ✅
+
+  </div>
+
+)}
+
+</div>
 
                       </div>
 
@@ -482,7 +608,57 @@ transition
                         </div>
 
                       </div>
+{booking.status ===
+  "accepted" &&
+ booking.paymentStatus ===
+  "unpaid" && (
 
+  <Button
+    onClick={() =>
+      navigate(
+  `/payment/${booking.id}`
+)
+    }
+    className="
+      w-full
+      mb-3
+      bg-green-600
+      hover:bg-green-700
+      text-white
+    "
+  >
+    Pay Now ₹
+    {booking.totalAmount}
+  </Button>
+
+)}
+{booking.paymentStatus ===
+  "paid" &&
+
+ booking.status ===
+  "confirmed" &&
+
+ booking.refundStatus !==
+  "requested" && (
+
+<Button
+  onClick={() =>
+    requestRefund(
+      booking.id
+    )
+  }
+  className="
+    w-full
+    mb-3
+    bg-red-600
+    hover:bg-red-700
+    text-white
+  "
+>
+  Cancel Booking
+</Button>
+
+)}
 
                       {/* VIEW CREATOR */}
                       <Button

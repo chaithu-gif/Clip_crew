@@ -34,6 +34,7 @@ import CreatorChat from "./screens/CreatorChat";
 import AddReview from "./screens/AddReview";
 
 import CustomerProfile from "./screens/CustomerProfile";
+import Payment from "./screens/Payment";
 
 
 export const router =
@@ -135,8 +136,20 @@ export const router =
 },
 
 {
-  path: "/customer/:id",
+  path: "/customer/:id/:bookingId",
   element: <CustomerProfile />,
-}
+},
+
+{
+  path: "/payment/:bookingId",
+  element: <Payment />,
+},
+
+
+
+
+
+
+
 
   ]);

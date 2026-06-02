@@ -239,21 +239,31 @@ export default function Dashboard() {
       }
     };
 const updateBookingStatus =
+
+
   async (
     bookingId: string,
     status: string
   ) => {
 
-    await updateDoc(
-      doc(
-        db,
-        "bookings",
-        bookingId
-      ),
-      {
-        status,
-      }
-    );
+   await updateDoc(
+  doc(
+    db,
+    "bookings",
+    bookingId
+  ),
+  {
+    status,
+
+    paymentStatus:
+      status === "accepted"
+        ? "unpaid"
+        : "unpaid",
+
+    refundStatus:
+      "none",
+  }
+);
 
     setBookings(
       bookings.map((b) =>
@@ -263,6 +273,42 @@ const updateBookingStatus =
               status,
             }
           : b
+      )
+    );
+  };
+  const approveRefund =
+  async (
+    bookingId: string
+  ) => {
+
+    await updateDoc(
+      doc(
+        db,
+        "bookings",
+        bookingId
+      ),
+      {
+        refundStatus:
+          "refunded",
+
+        status:
+          "cancelled",
+      }
+    );
+
+    setBookings(
+      bookings.map(
+        (booking) =>
+          booking.id ===
+          bookingId
+            ? {
+                ...booking,
+                refundStatus:
+                  "refunded",
+                status:
+                  "cancelled",
+              }
+            : booking
       )
     );
   };
@@ -596,9 +642,9 @@ transition
   size="sm"
   variant="outline"
   onClick={() =>
-    navigate(
-      `/customer/${booking.customerId}`
-    )
+   navigate(
+  `/customer/${booking.customerId}/${booking.id}`
+)
   }
 >
   View Customer
@@ -648,18 +694,56 @@ transition
 
   ) : (
 
-    <span
-      className={`px-2 py-1 rounded-full text-sm ${
-        booking.status ===
-        "accepted"
-          ? "bg-green-100 text-green-700"
-          : "bg-red-100 text-red-700"
-      }`}
+   <div className="space-y-2">
+
+  <span
+    className={`px-2 py-1 rounded-full text-sm ${
+      booking.status ===
+      "accepted"
+        ? "bg-green-100 text-green-700"
+        : "bg-red-100 text-red-700"
+    }`}
+  >
+    {booking.status}
+  </span>
+{booking.refundStatus ===
+  "requested" && (
+
+  <div className="mt-2">
+
+    <p className="text-orange-600 text-sm mb-2">
+
+      Refund Requested ⏳
+
+    </p>
+
+    <Button
+      size="sm"
+      className="bg-orange-600 hover:bg-orange-700"
+      onClick={() =>
+        approveRefund(
+          booking.id
+        )
+      }
     >
+      Approve Refund
+    </Button>
 
-      {booking.status}
+  </div>
 
-    </span>
+)}
+  {booking.status ===
+    "accepted" && (
+
+    <div className="text-xs text-orange-600 font-medium">
+
+      Payment Pending
+
+    </div>
+
+  )}
+
+</div>
 
   )}
 
