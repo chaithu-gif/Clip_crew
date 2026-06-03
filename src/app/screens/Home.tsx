@@ -101,47 +101,66 @@ export default function Home() {
   };
 
   return (
-    <div className="bg-gradient-to-br from-purple-50 via-white to-pink-50">
-      {/* Navigation */}
-      <nav className="sticky top-4 z-50 px-4">
-        <div className="max-w-6xl mx-auto bg-white/80 backdrop-blur-md rounded-full shadow-xl px-8 py-4 flex justify-between items-center">
-          <div className="flex items-center gap-2">
-            <div className="bg-gradient-to-r from-purple-500 to-pink-500 p-2 rounded-lg">
-              <span className="text-xl text-white">🎯</span>
-            </div>
-            <h1 className="fancy-heading text-3xl text-gray-900">
+<div className="bg-gradient-to-br from-purple-50 via-white to-pink-50 overflow-x-hidden">      {/* Navigation */}
+      
+<nav className="sticky top-4 z-50 px-4">
 
-          Clip Crew
+  <div className="max-w-6xl mx-auto bg-white/80 backdrop-blur-md rounded-3xl md:rounded-full shadow-xl px-4 md:px-8 py-4">
 
-        </h1>
-          </div>
-          <div className="flex gap-4 items-center">
-            <button
-              onClick={() => navigate("/about")}
-              className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 rounded-full px-6 text-white"
-            >
-              About
-            </button>
-            <button
-              onClick={() => navigate("/contact")}
-              className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 rounded-full px-6 text-white"
-            >
-              Contact
-            </button>
-            <Button
-                onClick={() => navigate("/login")}
-                className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 rounded-full px-6 text-white"
-            >
-              Login
-            </Button>
-          </div>
+    <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+
+      {/* Logo */}
+
+<div className="flex flex-wrap justify-center gap-2 md:gap-4 items-center">
+        <div className="bg-gradient-to-r from-purple-500 to-pink-500 p-2 rounded-lg">
+          <span className="text-xl text-white">
+            🎯
+          </span>
         </div>
-      </nav>
+
+        <h1 className="fancy-heading text-2xl md:text-3xl text-gray-900">
+          Clip Crew
+        </h1>
+
+      </div>
+
+      {/* Buttons */}
+
+      <div className="flex flex-wrap justify-center gap-2 md:gap-4">
+
+        <button
+          onClick={() => navigate("/about")}
+          className="bg-gradient-to-r from-purple-500 to-pink-500 rounded-full px-4 md:px-6 text-white py-2"
+        >
+          About
+        </button>
+
+        <button
+          onClick={() => navigate("/contact")}
+          className="bg-gradient-to-r from-purple-500 to-pink-500 rounded-full px-4 md:px-6 text-white py-2"
+        >
+          Contact
+        </button>
+
+        <Button
+          onClick={() => navigate("/login")}
+          className="bg-gradient-to-r from-purple-500 to-pink-500 rounded-full px-4 md:px-6 text-white"
+        >
+          Login
+        </Button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</nav>
 
 
       {/* Image Carousel */}
       <section className="max-w-6xl mx-auto px-6 pt-12 mb-16">
-        <div className="relative h-[500px] rounded-[40px] overflow-hidden shadow-2xl group">
+        <div className="relative h-[250px] md:h-[500px] rounded-[40px] overflow-hidden shadow-2xl group">
           {/* Carousel Container */}
           <div className="relative w-full h-full">
             {carouselImages.map((image, idx) => (
@@ -196,7 +215,7 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="max-w-6xl mx-auto px-6 py-12 text-center">
-        <h2 className="fancy-heading text-6xl md:text-7xl font-bold text-gray-900 mb-8 leading-tight">
+        <h2 className="fancy-heading text-4xl md:text-7xl font-bold text-gray-900 mb-8 leading-tight">
           Hire Top Creative<br />
           <span className="bg-gradient-to-r from-violet-600 via-fuchsia-500 to-pink-500 bg-clip-text text-transparent">
   Professionals

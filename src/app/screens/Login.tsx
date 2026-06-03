@@ -188,8 +188,7 @@ const handleGoogleLogin =
 
       {/* HEADER */}
      <div className="max-w-6xl mx-auto w-full mb-10">
-  <div className="bg-white/80 backdrop-blur-md rounded-full px-8 py-4 shadow-lg flex items-center justify-between">
-
+<div className="bg-white/80 backdrop-blur-md rounded-3xl md:rounded-full px-4 md:px-8 py-4 shadow-lg flex flex-col md:flex-row items-center justify-between gap-4">
     <div
       onClick={() => navigate("/")}
       className="flex items-center gap-3 cursor-pointer"
@@ -198,18 +197,20 @@ const handleGoogleLogin =
         <Camera className="w-6 h-6 text-white" />
       </div>
 
-      <h1 className="fancy-heading text-3xl text-gray-900">
-        Clip Crew
+<h1 className="fancy-heading text-2xl md:text-3xl text-gray-900">        Clip Crew
       </h1>
     </div>
 
-    <button
-      onClick={() => navigate("/")}
-      className="text-gray-600 hover:text-purple-600 font-medium transition"
-    >
-      Home
-    </button>
-    <button
+    <div className="flex flex-wrap justify-center gap-4">
+
+  <button
+    onClick={() => navigate("/")}
+    className="text-gray-600 hover:text-purple-600 transition"
+  >
+    Home
+  </button>
+
+  <button
     onClick={() => navigate("/about")}
     className="text-gray-600 hover:text-purple-600 transition"
   >
@@ -223,6 +224,8 @@ const handleGoogleLogin =
     Contact
   </button>
 
+</div>
+
   </div>
 </div>
 
@@ -234,8 +237,7 @@ const handleGoogleLogin =
 
           <CardHeader>
 
-            <CardTitle className="fancy-heading text-4xl text-center">
-  Welcome{" "}
+<CardTitle className="fancy-heading text-3xl md:text-4xl text-center">  Welcome{" "}
   <span className="bg-gradient-to-r from-violet-600 via-pink-500 to-orange-400 bg-clip-text text-transparent">
     Back
   </span>

@@ -26,16 +26,13 @@ export default function AboutUs() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-pink-50">
-      {/* Navigation */}
+<div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-pink-50 overflow-x-hidden">      {/* Navigation */}
       <nav className="sticky top-4 z-50 px-4">
-        <div className="max-w-6xl mx-auto bg-white/80 backdrop-blur-md rounded-full shadow-xl px-8 py-4 flex justify-between items-center">
-          <button onClick={() => navigate("/")} className="flex items-center gap-2 hover:gap-4 transition-all">
+<div className="max-w-6xl mx-auto bg-white/80 backdrop-blur-md rounded-3xl md:rounded-full shadow-xl px-4 md:px-8 py-4 flex flex-col md:flex-row justify-between items-center gap-4">          <button onClick={() => navigate("/")} className="flex items-center gap-2 hover:gap-4 transition-all">
             <ArrowLeft className="w-5 h-5 text-gray-600" />
             <h1 className="text-2xl font-bold text-gray-900">Clip Crew</h1>
           </button>
-          <div className="flex gap-4 items-center">
-            <button onClick={() => navigate("/contact")} className="text-gray-600 hover:text-gray-900 font-medium">
+<div className="flex flex-wrap justify-center gap-3 items-center">            <button onClick={() => navigate("/contact")} className="text-gray-600 hover:text-gray-900 font-medium">
               Contact
             </button>
             <Button onClick={() => navigate("/login")} className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 rounded-full px-6 text-white">
@@ -55,8 +52,7 @@ export default function AboutUs() {
   </span>
 </h2>
 
-  <p className="text-xl text-gray-600 leading-relaxed">
-    Clip Crew is designed to bridge the gap between talented creators and clients.
+<p className="text-base md:text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto">    Clip Crew is designed to bridge the gap between talented creators and clients.
     Our platform helps photographers, designers, makeup artists, and videographers
     showcase their skills while helping clients discover trusted professionals.
   </p>
@@ -64,7 +60,7 @@ export default function AboutUs() {
 
       {/* Values Section */}
       <section className="max-w-6xl mx-auto px-6 py-20">
-       <h2 className="fancy-heading text-5xl font-bold text-gray-900 mb-4 text-center">Our Core Values</h2>
+<h2 className="fancy-heading text-3xl md:text-5xl font-bold text-gray-900 mb-4 text-center"></h2>
         <p className="text-gray-600 text-center mb-12 text-lg">
           These principles guide everything we do at Clip Crew
         </p>
@@ -91,8 +87,7 @@ export default function AboutUs() {
       {/* Why Choose Us */}
       <section className="bg-gray-50 py-20">
         <div className="max-w-4xl mx-auto px-6">
-          <h2 className="fancy-heading text-5xl font-bold text-gray-900 mb-12 text-center">Why Choose Clip Crew?</h2>
-          <div className="space-y-4">
+<h2 className="fancy-heading text-3xl md:text-5xl font-bold text-gray-900 mb-12 text-center"></h2>          <div className="space-y-4">
             {[
               "Verified and vetted creative professionals",
               "Transparent pricing with no hidden fees",
@@ -112,8 +107,7 @@ export default function AboutUs() {
 
       {/* CTA Section */}
       <section className="max-w-6xl mx-auto px-6 py-20">
-        <div className="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 rounded-[40px] text-white text-center p-16 shadow-xl">
-          <h3 className="fancy-heading text-5xl font-bold mb-6">Join the Clip Crew Community</h3>
+<div className="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 rounded-[24px] md:rounded-[40px] text-white text-center p-6 md:p-16 shadow-xl">          <h3 className="fancy-heading text-5xl font-bold mb-6">Join the Clip Crew Community</h3>
           <p className="text-xl text-white/90 mb-8 max-w-3xl mx-auto leading-relaxed">
             Whether you're a client looking for professionals or a creative pro ready to grow your business, we'd love to have you.
           </p>
